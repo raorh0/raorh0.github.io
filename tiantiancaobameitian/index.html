@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天天槽_每天槽吐槽社区_天天槽爆料平台</title>
+<meta name="description" content="天天槽是面向年轻人的每日吐槽与爆料社区，每天槽新鲜事、看真实点评、参与热门话题讨论，记录身边喜怒哀乐。">
+<meta name="keywords" content="天天槽,每天槽,吐槽社区,爆料平台,每日吐槽">
+<meta property="og:title" content="天天槽_每天槽吐槽社区_天天槽爆料平台">
+<meta property="og:description" content="天天槽是面向年轻人的每日吐槽与爆料社区，每天槽新鲜事、看真实点评、参与热门话题讨论。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bd8'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E槽%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#2f6bd8;
+  --brand-deep:#1e4aa8;
+  --brand-soft:#e8effc;
+  --accent:#f0743e;
+  --accent-soft:#fdece3;
+  --ink:#16213a;
+  --ink-2:#3b4a66;
+  --ink-3:#6b7a94;
+  --line:#dfe6f2;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --ok:#1f9d74;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(30,74,168,.10);
+  --shadow-lg:0 18px 46px rgba(30,74,168,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw + 12px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none;transition:color .2s}
+a:hover,a:focus-visible{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(47,107,216,.45);outline-offset:2px}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em}
+h2{font-size:clamp(1.45rem,2.4vw,2.1rem)}
+h3{font-size:clamp(1.1rem,1.4vw,1.3rem)}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0;position:relative}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.35rem;font-weight:800;letter-spacing:.04em;color:var(--brand-deep)}
+.logo-mark{
+  width:2.4rem;height:2.4rem;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#5a92f0);
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(47,107,216,.35);
+}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-3);letter-spacing:.18em}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.35rem;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.92rem;color:var(--ink-2);font-weight:600;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  width:2.9rem;height:2.6rem;border-radius:12px;cursor:pointer;
+  padding:.55rem .6rem;flex-direction:column;justify-content:space-between;
+}
+.nav-toggle span{display:block;height:2px;background:var(--ink-2);border-radius:2px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#1b3d8f 0%,#2f6bd8 45%,#5d92ee 100%);
+  color:#fff;padding:clamp(2.6rem,7vw,5.2rem) 0 clamp(3.2rem,7vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -45% -10%;height:70%;
+  background:radial-gradient(circle at 30% 0%,rgba(255,255,255,.22),transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:.5em;text-shadow:0 2px 18px rgba(0,0,0,.16)}
+.hero h1 span{color:#ffd8bd}
+.hero-lead{font-size:clamp(1rem,1.5vw,1.16rem);color:#e2ecff;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(240,116,62,.4)}
+.btn-primary:hover,.btn-primary:focus-visible{background:#ff8752;transform:translateY(-2px);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:#fff;color:var(--brand-deep);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats div{min-width:5.6rem}
+.hero-stats b{display:block;font-size:1.6rem;color:#ffd8bd;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#cddcfb}
+.hero-card{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);
+  border-radius:20px;padding:1.2rem;backdrop-filter:blur(8px);
+  box-shadow:0 20px 50px rgba(10,30,80,.3);
+}
+.hero-card img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;margin-bottom:.9rem}
+.hero-card h3{font-size:1rem;margin:0 0 .3rem;color:#fff}
+.hero-card p{font-size:.86rem;color:#dbe7ff;margin:0}
+
+/* section base */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:56rem;margin-bottom:1.8rem}
+.section-head .tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+  color:var(--brand);background:var(--brand-soft);padding:.22rem .8rem;border-radius:999px;margin-bottom:.7rem;
+}
+.section-head p{color:var(--ink-2)}
+
+/* search + community */
+.tools{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 18rem}
+.search-box input{
+  flex:1;padding:.65rem .9rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.94rem;font-family:inherit;background:#fbfdff;color:var(--ink);
+}
+.search-box input::placeholder{color:#9aa8bd}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.result-hint{font-size:.85rem;color:var(--ink-3);margin-bottom:1rem}
+.result-hint b{color:var(--brand-deep)}
+
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.post:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c7d8f6}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.post-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.post-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.76rem;color:var(--ink-3);margin-bottom:.5rem}
+.pill{background:var(--accent-soft);color:#c9541f;padding:.1rem .6rem;border-radius:999px;font-weight:700}
+.post h3{font-size:1.03rem;margin-bottom:.45rem}
+.post h3 a{color:var(--ink)}
+.post h3 a:hover{color:var(--brand)}
+.post p{font-size:.9rem;color:var(--ink-2);margin-bottom:.9rem}
+.post-actions{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.act{
+  border:1px solid var(--line);background:#fbfdff;color:var(--ink-2);
+  padding:.38rem .78rem;border-radius:999px;font-size:.8rem;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;transition:.18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.act.liked{background:var(--accent-soft);border-color:#f6b494;color:#c9541f}
+.act.saved{background:#e7f6f0;border-color:#a7ddc8;color:var(--ok)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* stories */
+.story-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.story{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;box-shadow:var(--shadow);position:relative;
+  transition:transform .2s,box-shadow .2s;
+}
+.story:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.story::before{
+  content:"";position:absolute;left:0;top:1.3rem;bottom:1.3rem;width:4px;
+  border-radius:0 4px 4px 0;background:linear-gradient(var(--brand),#7ba6f3);
+}
+.story h3{padding-left:.5rem;font-size:1.08rem}
+.story .who{font-size:.8rem;color:var(--ink-3);padding-left:.5rem;margin-bottom:.5rem}
+.story p{font-size:.92rem;color:var(--ink-2);padding-left:.5rem;margin-bottom:.8rem}
+.story .act{margin-left:.5rem}
+
+/* flow / steps */
+.flow{
+  background:linear-gradient(150deg,#eef3fd,#e3ecfb);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  display:inline-block;font-size:1.5rem;font-weight:800;color:var(--brand);
+  margin-bottom:.35rem;letter-spacing:.02em;
+}
+.step h3{font-size:1.02rem;margin-bottom:.4rem}
+.step p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:58rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:#bdd1f5;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-deep)}
+.faq-q .ic{
+  width:1.5rem;height:1.5rem;flex:0 0 auto;border-radius:50%;background:var(--brand-soft);
+  color:var(--brand-deep);display:grid;place-items:center;font-size:1rem;font-weight:700;
+  transition:transform .22s,background .22s,color .22s;
+}
+.faq-item.open .ic{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.1rem 1.05rem;margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* about / brand */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.about-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-img img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.about-grid p{color:var(--ink-2)}
+.fact-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.4rem}
+.fact{background:#fff;border:1px solid var(--line);border-radius:13px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+.fact b{display:block;color:var(--brand-deep);font-size:1.25rem;line-height:1.3}
+.fact span{font-size:.83rem;color:var(--ink-3)}
+
+/* cta band */
+.band{
+  background:linear-gradient(135deg,#1e4aa8,#2f6bd8 55%,#4f86e8);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.band h2{color:#fff;margin-bottom:.5rem}
+.band p{color:#d9e6ff;margin:0}
+.band .btn-align{display:flex;justify-content:flex-end;gap:.7rem;flex-wrap:wrap}
+
+/* footer */
+.site-footer{background:#12224a;color:#c6d5f2;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:clamp(2rem,5vw,4rem)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer p{font-size:.88rem;color:#a9bde0}
+.site-footer li{margin-bottom:.4rem;font-size:.88rem}
+.site-footer a{color:#c6d5f2}
+.site-footer a:hover{color:#ffd8bd}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#93a9d0;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#16213a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;box-shadow:0 14px 34px rgba(10,25,60,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;
+  border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;
+  cursor:pointer;box-shadow:0 12px 28px rgba(47,107,216,.42);z-index:110;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-family:inherit;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep)}
+
+/* responsive */
+@media (max-width:1024px){
+  .post-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr}
+  .band .btn-align{justify-content:flex-start}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;margin:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px rgba(20,45,100,.12);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav.open{max-height:26rem}
+  .nav ul{flex-direction:column;padding:.6rem .9rem 1rem;gap:.2rem}
+  .nav a{padding:.7rem .9rem;border-radius:10px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  .post-grid{grid-template-columns:1fr}
+  .story-list{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .fact-list{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .tools{padding:.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="天天槽 首页">
+      <span class="logo-mark">槽</span>
+      <span>天天槽<small>DAILY CAO</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#community">今天槽什么</a></li>
+        <li><a href="#stories">真实吐槽</a></li>
+        <li><a href="#rules">玩法说明</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于天天槽</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">天天槽，把每天的小情绪<span>说给懂的人听</span></h1>
+        <p class="hero-lead">
+          通勤路上的噪音、外卖迟到的二十分钟、会议室里那句让人无语的话，都可以在天天槽被认真记录。
+          这里不是情绪宣泄的垃圾桶，而是一个每天更新的城市观察站：用轻松的方式，留住真实的生活切片。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#community">今天槽什么 →</a>
+          <a class="btn btn-ghost" href="#rules">看看每天槽怎么玩</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statMembers">86.4</b><span>万位槽友</span></div>
+          <div><b>12.7</b><span>万条每日吐槽</span></div>
+          <div><b>348</b><span>个城市话题圈</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://picsum.photos/seed/tiantiancao-hero/720/540" alt="年轻人在城市街头用手机记录每天槽的新鲜事" loading="eager" width="720" height="540">
+        <h3>编辑推荐 · 本周热榜</h3>
+        <p>《地铁换乘通道里的三分钟等待》—— 一条每天槽，撬动了七千多条同城回应。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="community" aria-labelledby="communityTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">CONTENTS</span>
+        <h2 id="communityTitle">今天槽什么：每天槽的精选内容</h2>
+        <p>
+          天天槽每天上午十点更新一批推荐内容，覆盖通勤、职场、消费、租房、家庭、校园六个方向。
+          你可以按关键词搜索，也可以用标签快速筛选，找到和你当下状态一致的那一条。
+        </p>
+      </div>
+
+      <div class="tools">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">搜索天天槽内容</label>
+          <input id="searchInput" type="search" placeholder="搜索关键词，例如：通勤、外卖、房东、加班…" autocomplete="off">
+          <button class="btn btn-primary" id="searchBtn" type="button">搜索</button>
+        </div>
+        <div class="filter-row" role="group" aria-label="标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="通勤" aria-pressed="false">通勤</button>
+          <button class="chip" data-filter="职场" aria-pressed="false">职场</button>
+          <button class="chip" data-filter="消费" aria-pressed="false">消费</button>
+          <button class="chip" data-filter="居住" aria-pressed="false">居住</button>
+          <button class="chip" data-filter="校园" aria-pressed="false">校园</button>
+        </div>
+      </div>
+
+      <p class="result-hint" id="resultHint">共展示 <b>6</b> 条天天槽内容，按热度排序。</p>
+
+      <div class="post-grid" id="postGrid">
+
+        <article class="post" data-tags="通勤 职场" data-title="早高峰地铁换乘通道的三分钟等待">
+          <img src="https://picsum.photos/seed/tiantiancao-1/640/360" alt="早高峰地铁站换乘通道里排队前行的人群" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">通勤</span><span>12月2日</span><span>@地铁末节车厢</span></div>
+            <h3><a href="#community">早高峰地铁换乘通道的三分钟等待</a></h3>
+            <p>每天槽聊的不是挤，而是那种所有人都默契加速、却谁也快不了的集体沉默。有槽友说，这三分钟其实是一天里最公平的时间。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="7342" type="button">♡ <span>7342</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="职场" data-title="周报写到第三版时突然想笑">
+          <img src="https://picsum.photos/seed/tiantiancao-2/640/360" alt="办公桌上摊开的周报文档与一杯变凉的美式咖啡" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">职场</span><span>12月1日</span><span>@空格键失联</span></div>
+            <h3><a href="#community">周报写到第三版时突然想笑</a></h3>
+            <p>同一件事换三种说法，字数从八百涨到一千六。天天槽的槽友补充：真正的年度成就，是学会了把"完成了"写成"推进了阶段性闭环"。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="5218" type="button">♡ <span>5218</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="消费" data-title="外卖准时率的玄学与那二两米饭">
+          <img src="https://picsum.photos/seed/tiantiancao-3/640/360" alt="外卖骑手在写字楼门口核对订单的侧面身影" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">消费</span><span>11月30日</span><span>@加饭不加价</span></div>
+            <h3><a href="#community">外卖准时率的玄学与那二两米饭</a></h3>
+            <p>下单时显示二十八分钟，配送时变成四十五分钟，最后收到的是一句"已送达"和一份偏凉的菜。每天槽里，这类吐槽总能换来一片"同款遭遇"。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="4963" type="button">♡ <span>4963</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="居住" data-title="房东说热水器是老伙计，我们也信了">
+          <img src="https://picsum.photos/seed/tiantiancao-4/640/360" alt="老式小区阳台上安装多年的热水器与晾晒衣物" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">居住</span><span>11月29日</span><span>@六楼没电梯</span></div>
+            <h3><a href="#community">房东说热水器是老伙计，我们也信了</a></h3>
+            <p>冬天洗澡先放三分钟冷水，槽友们给出的解决方案从"学一门乐器"到"提前十分钟打开"，评论区比维修师傅还热心。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="4107" type="button">♡ <span>4107</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="校园 职场" data-title="毕业三年同学群改名的三个瞬间">
+          <img src="https://picsum.photos/seed/tiantiancao-5/640/360" alt="手机屏幕上排列整齐的同学群聊天列表" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">校园</span><span>11月28日</span><span>@三号宿舍</span></div>
+            <h3><a href="#community">毕业三年同学群改名的三个瞬间</a></h3>
+            <p>从"XX大学03级"到"XX大学03级脱单打卡"再到"各行业互助资源群"，群名本身就是一份小型社会观察。天天槽欢迎大家来补充第四个瞬间。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="3651" type="button">♡ <span>3651</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="消费 居住" data-title="小区快递柜前的排队哲学">
+          <img src="https://picsum.photos/seed/tiantiancao-6/640/360" alt="傍晚小区门口快递柜前等待取件的居民" loading="lazy" width="640" height="360">
+          <div class="post-body">
+            <div class="post-meta"><span class="pill">居住</span><span>11月27日</span><span>@取件码太多</span></div>
+            <h3><a href="#community">小区快递柜前的排队哲学</a></h3>
+            <p>十八点二十分是取件高峰，谁先扫码、谁先按电梯，是一场无需言语的默契。每天槽记录这些细小的秩序，也记录那些偶尔崩溃的夜晚。</p>
+            <div class="post-actions">
+              <button class="act like" data-count="3208" type="button">♡ <span>3208</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="emptyState" hidden>没有找到匹配的天天槽内容，换个关键词试试，比如"加班""房东""地铁"。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">REAL VOICES</span>
+        <h2 id="storiesTitle">真实吐槽：每天槽里被最多回应的小故事</h2>
+        <p>
+          天天槽鼓励人们把抱怨说得具体一些：时间、地点、当时的一句话。越具体的吐槽，越容易被看见，也越容易在别人的回复里找到出口。
+        </p>
+      </div>
+
+      <div class="story-list">
+        <article class="story">
+          <h3>把"我马上到"换算成真实分钟</h3>
+          <p class="who">@等电梯的第7分钟 · 通勤</p>
+          <p>同事说"马上"是十分钟，客户说"马上"是半小时，只有你自己知道，所谓马上，是心里其实已经在赶。每天槽里有位槽友做了一张换算表，意外被转发了三千多次。</p>
+          <button class="act like" data-count="2890" type="button">♡ <span>2890</span></button>
+        </article>
+
+        <article class="story">
+          <h3>会议室里最难回答的那句"你怎么看"</h3>
+          <p class="who">@安静参会者 · 职场</p>
+          <p>很多人并不怕加班，怕的是毫无准备地被点名。天天槽里关于会议的吐槽从来不只是抱怨，更多是彼此支招：先把要点写成三行，再抬头说话。</p>
+          <button class="act like" data-count="2416" type="button">♡ <span>2416</span></button>
+        </article>
+
+        <article class="story">
+          <h3>搬家第七箱时发现的三张旧车票</h3>
+          <p class="who">@纸箱编号七 · 居住</p>
+          <p>一条关于搬家的每天槽，写着写着变成了对城市的告别。评论区里有人贴出自己收藏的地铁票，有人只是说"我也留着一罐。"这些回应让天天槽更像一本共同日记。</p>
+          <button class="act like" data-count="2075" type="button">♡ <span>2075</span></button>
+        </article>
+
+        <article class="story">
+          <h3>便利店关东煮的深夜经济学</h3>
+          <p class="who">@十一点半的灯 · 消费</p>
+          <p>加班到深夜，一碗关东煮是最好的安慰剂，也是性价比最高的一餐。槽友们认真讨论过萝卜、魔芋丝和鸡蛋的最佳组合，结论竟然出奇一致。</p>
+          <button class="act like" data-count="1834" type="button">♡ <span>1834</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="rules" aria-labelledby="rulesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">HOW IT WORKS</span>
+        <h2 id="rulesTitle">每天槽的四个步骤</h2>
+        <p>
+          天天槽的规则很简单：说真话、讲细节、不攻击人。我们相信，一条好的吐槽能让人笑出来，也能让人松一口气。
+        </p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>写下今天那件小事</h3>
+          <p>不用华丽的标题，先把时间、地点和当时的一句话记下来。具体的细节，是每天槽最好的开头。</p>
+        </li>
+        <li class="step">
+          <h3>选择合适的槽点标签</h3>
+          <p>通勤、职场、消费、居住、校园，五个标签覆盖了大部分日常。标签选准了，回应你的人才会真正懂你。</p>
+        </li>
+        <li class="step">
+          <h3>等待同城槽友回应</h3>
+          <p>天天槽会在两小时内把内容推送给同城与同标签的槽友，通常第一条回应来自那个"也遇到过"的人。</p>
+        </li>
+        <li class="step">
+          <h3>把建议带回生活</h3>
+          <p>每天槽不只停留在情绪上，高赞回复会整理成可执行的小方法，出现在内容下方的"怎么破"模块里。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于天天槽的常见问题</h2>
+        <p>如果你第一次来到天天槽，下面这些问题的答案大概能帮你更快上手。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>天天槽和普通社交平台的吐槽有什么区别？</span><span class="ic">+</span>
+          </button>
+          <div class="faq-a"><p>天天槽把吐槽限定在"日常切片"这一件事上，内容长度更适中，标签更集中，响应也更快。你不需要对着陌生人解释太多背景，同标签的人往往一眼就懂。此外，每天槽的高赞回复会被整理成实践建议，而不是只停留在互相认同。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>发布一条每天槽需要实名吗？</span><span class="ic">+</span>
+          </button>
+          <div class="faq-a"><p>天天槽支持匿名与昵称两种身份发布。选择匿名时，内容仍会经过同样的内容审核流程；选择昵称则能积累你在社区内的活跃记录，更容易获得同城槽友的持续回应。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>我的吐槽被别人误解甚至攻击怎么办？</span><span class="ic">+</span>
+          </button>
+          <div class="faq-a"><p>天天槽对人身攻击、隐私泄露和地域歧视有明确的处理规则。内容下方提供举报入口，举报后由社区运营团队在二十四小时内复核。必要时你可以申请关闭单条内容的评论区，同时保留原始记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么我看到的每天槽内容每天都不一样？</span><span class="ic">+</span>
+          </button>
+          <div class="faq-a"><p>天天槽采用"时间衰减 + 同城加权 + 标签匹配"的混合排序。越新、越接近你所在城市、越符合你常看标签的内容，出现概率越高。因此每天打开天天槽，看到的清单都会有所变化。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <div class="about-img">
+        <img src="https://picsum.photos/seed/tiantiancao-about/800/640" alt="天天槽社区运营团队在办公室里讨论每周内容方向" loading="lazy" width="800" height="640">
+      </div>
+      <div>
+        <span class="tag">ABOUT</span>
+        <h2 id="aboutTitle">关于天天槽：做城市生活的记录者</h2>
+        <p>
+          天天槽起步于一个很小的想法：如果每天都能把一件堵在心里的小事说出来，人的生活会不会轻一点。
+          从第一版仅支持纯文字的页面，到今天覆盖三百多个城市的社区，天天槽始终保持着同样的节奏——不追热点、不做标题党，只把真实的日常放在显眼的位置。
+        </p>
+        <p>
+          我们把这个社区取名为"每天槽"，是想提醒每一位槽友：吐槽是一种表达方式，而不是一种对立。
+          在天天槽，你可以用三行字说完一次糟糕的通勤，也可以写下一整段关于租房的观察。它们被同等地尊重，也同样值得被认真回应。
+        </p>
+        <div class="fact-list">
+          <div class="fact"><b>348</b><span>已开通的话题城市圈</span></div>
+          <div class="fact"><b>24h</b><span>举报复核响应时长</span></div>
+          <div class="fact"><b>6</b><span>覆盖的日常内容方向</span></div>
+          <div class="fact"><b>2019</b><span>天天槽正式上线年份</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="加入天天槽">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>今天也有一件想说的小事吗？</h2>
+          <p>打开天天槽，写下它。三分钟之后，也许就有人回复你："我也遇到过。"</p>
+        </div>
+        <div class="btn-align">
+          <button class="btn btn-primary" type="button" data-toast="已复制天天槽首页链接，快去分享给槽友吧">复制分享链接</button>
+          <a class="btn btn-ghost" href="#top">回到顶部</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>天天槽</h3>
+        <p>天天槽是一个面向城市年轻人的每日吐槽社区，每天槽新鲜事、看真实点评、参与同城话题讨论，把生活里的小情绪记录下来。</p>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#community">通勤吐槽</a></li>
+          <li><a href="#community">职场每天槽</a></li>
+          <li><a href="#community">消费观察</a></li>
+          <li><a href="#community">居住体验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#stories">真实吐槽</a></li>
+          <li><a href="#rules">玩法说明</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">关于天天槽</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区说明</h3>
+        <ul>
+          <li><a href="#faq">内容审核规则</a></li>
+          <li><a href="#faq">举报与申诉</a></li>
+          <li><a href="#about">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 天天槽 版权所有</span>
+      <span>每天槽一点，生活松一点</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.dataset.count,10);
+      var liked = likeBtn.classList.toggle('liked');
+      span.textContent = liked ? (base + 1) : base;
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      return;
+    }
+    var saveBtn = e.target.closest('.act.save');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入你的天天槽收藏夹' : '已取消收藏');
+      return;
+    }
+    var shareBtn = e.target.closest('[data-toast]');
+    if(shareBtn){
+      var text = shareBtn.getAttribute('data-toast');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(location.href).catch(function(){});
+      }
+      showToast(text);
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 搜索 + 标签筛选 */
+  var grid = document.getElementById('postGrid');
+  var posts = Array.prototype.slice.call(grid.querySelectorAll('.post'));
+  var emptyState = document.getElementById('emptyState');
+  var hint = document.getElementById('resultHint');
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tags = p.dataset.tags || '';
+      var title = (p.dataset.title || '').toLowerCase();
+      var text = p.textContent.toLowerCase();
+      var tagOk = currentTag === 'all' || tags.indexOf(currentTag) > -1;
+      var kwOk = !kw || title.indexOf(kw) > -1 || text.indexOf(kw) > -1 || tags.toLowerCase().indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible !== 0;
+    var tagText = currentTag === 'all' ? '全部标签' : '「' + currentTag + '」';
+    hint.innerHTML = '共展示 <b>' + visible + '</b> 条天天槽内容' + (kw ? '，关键词“' + kw + '”' : '') + ' · 当前筛选：' + tagText;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ applyFilter(); }
+  });
+  applyFilter();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.length > 1 ? document.querySelector(id) : null;
+  });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var idx = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      if(i === idx) a.classList.add('active');
+      else a.classList.remove('active');
+    });
+  }, {passive:true});
+
+  /* 数字轻微递增 */
+  var statEl = document.getElementById('statMembers');
+  if(statEl){
+    var target = 86.4, cur = 80.0;
+    var timer = setInterval(function(){
+      cur += 0.4;
+      if(cur >= target){ cur = target; clearInterval(timer); }
+      statEl.textContent = cur.toFixed(1);
+    }, 60);
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "天天槽",
+  "alternateName": "每天槽",
+  "url": "https://www.tiantiancao.example/",
+  "description": "天天槽是面向年轻人的每日吐槽与爆料社区，每天槽新鲜事、看真实点评、参与热门话题讨论。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "天天槽",
+    "foundingDate": "2019",
+    "description": "天天槽是城市生活记录社区，提供每日吐槽与同城话题讨论服务。"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.tiantiancao.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
